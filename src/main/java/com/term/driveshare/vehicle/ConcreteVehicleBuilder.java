@@ -1,0 +1,60 @@
+package com.term.driveshare.vehicle;
+
+
+public class ConcreteVehicleBuilder implements VehicleBuilder {
+    private VehicleModel v;
+    public ConcreteVehicleBuilder(){v = new VehicleModel();}
+    @Override
+    public void buildModel(String model){
+        v.setModel(model);
+    }
+    @Override
+    public void buildMake(String make){
+        v.setMake(make);
+    }
+    @Override
+    public void buildYear(short year){
+        v.setYear(year);
+    }
+    @Override
+    public void buildMilage(int milage){
+        v.setMileage(milage);
+    }
+    @Override
+    public void buildIsAvailable(boolean isAvailable){
+        v.setAvailable(isAvailable);
+    }
+    @Override
+    public void buildAddressLine1(String addressLine1){
+        v.setAddressLine1(addressLine1);
+    }
+    @Override
+    public void buildAddressLine2(String addressLine2){
+        v.setAddressLine2(addressLine2);
+    }
+    @Override
+    public void buildCity(String city){
+        v.setCity(city);
+    }
+    @Override
+    public void buildState(String state){
+        v.setState(state);
+    }
+    @Override
+    public void buildCountry(String country){
+        v.setCountry(country);
+    }
+    @Override
+    public void buildZipcode(short zipcode){
+        v.setZipcode(zipcode);
+    }
+    @Override
+    public void buildPrice(float price){
+        v.setPrice(price);
+    }
+    @Override
+    public VehicleModel getVehicle(){
+        return v;
+    }
+}
+
