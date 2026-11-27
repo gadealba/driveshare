@@ -6,10 +6,13 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestBody;
-import com.term.driveshare.Status;
-import com.term.driveshare.exceptions.RepositoryException;
+
+import jakarta.validation.Valid;
+
 import java.util.List;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 
 
@@ -22,39 +25,42 @@ public class UserController {
         this.service = service;
     }
     // Create
-    @PostMapping("adduser")
-     public Status createUser(@RequestBody UserModel user){ // service should handle business logic of what to send back to user. 
-        try{
-            if (service.createUser(user)){
-                return Status.SUCCESSFUL;
-            }
-            return Status.ERROR;
-        }catch(RepositoryException re){
-            return Status.RQUEST_FAILED;
-        }
+    @PostMapping("add")
+     public ResponseEntity<?> createUser(@Valid @RequestBody UserModel user){ 
+        
+        return ResponseEntity.ok(service.createUser(user));
     }
 
     // Read
-    @GetMapping("/getAll")
-    public List<UserModel> getAll(){
-        return service.getAll();
+    @GetMapping("getAll")
+    public ResponseEntity<List<UserModel>> getAll(){
+        return new ResponseEntity<>(service.getAll(),HttpStatus.OK);
     }
-    @GetMapping("/getById/{id}")
-    public <Optional>UserModel getById(@PathVariable Long id ){
-        return service.getById(id);
+    @GetMapping("getById/{id}")
+    public ResponseEntity<?> getById(@PathVariable Long id ){
+        UserModel user = service.getById(id);
+        if(user == null){
+            return new ResponseEntity<>("user account does not exist.",HttpStatus.NOT_FOUND);
+        }
+        return new ResponseEntity<>(user,HttpStatus.OK);
     }
 
     //Update
-    @PutMapping("udpateUserById/{id}")
-    public UserModel update(@PathVariable Long id, @RequestBody UserModel user) {
-       return service.update(user);
+    @PutMapping("updateUserById/{id}")
+    public ResponseEntity<UserModel> update(@PathVariable Long id, @RequestBody UserModel user) {
+        
+        if(service.getById(id) == null){ // if not found then it wont update.
+            return new ResponseEntity<>(user,HttpStatus.NOT_FOUND);
+        }
+        user.setUserId(id);
+        return new ResponseEntity<>(service.update(user),HttpStatus.OK);
     }
     //Delete
-    @DeleteMapping("DeleteById/{id}")
-    public Status delete(@PathVariable Long id){
+    @DeleteMapping("deleteById/{id}")
+    public ResponseEntity<String> delete(@PathVariable Long id){
         if(service.delete(id)){
-            return Status.SUCCESSFUL;
+            return new ResponseEntity<>("successfully deleted user",HttpStatus.ACCEPTED);
         }
-        return Status.RQUEST_FAILED;
+        return new ResponseEntity<>("User was not able to be deleted",HttpStatus.BAD_REQUEST);
     }
 }
