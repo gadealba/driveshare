@@ -3,7 +3,10 @@ package com.term.driveshare.vehicle;
 
 public class ConcreteVehicleBuilder implements VehicleBuilder {
     private VehicleModel v;
+
     public ConcreteVehicleBuilder(){v = new VehicleModel();}
+    public ConcreteVehicleBuilder(VehicleModel vm){v = vm;}
+
     @Override
     public void buildModel(String model){
         v.setModel(model);
@@ -56,5 +59,10 @@ public class ConcreteVehicleBuilder implements VehicleBuilder {
     public VehicleModel getVehicle(){
         return v;
     }
+
+    public void setVehicleId(Long id){
+        v.setVehicleId(id);
+    }
+    
 }
 
