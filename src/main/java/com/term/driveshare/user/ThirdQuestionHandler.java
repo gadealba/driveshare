@@ -7,6 +7,7 @@ public class ThirdQuestionHandler extends QuestionHandler{
         correctAnswer = pr.a3();
     }
     public boolean isCorrect(String answer){
+        System.out.println("\n\nIM INSIDE OF Q3ISCORRECT\n"+answer.equals(correctAnswer)+"-----------");
         return answer.equals(correctAnswer);
     }
 }

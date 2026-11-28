@@ -13,9 +13,11 @@ public class CurrentUserModel {
     
 
     private CurrentUserModel(){}
+
     public static CurrentUserModel getInstance(){
         if (user == null){;
-            return new CurrentUserModel();
+            user = new CurrentUserModel();
+            return user;
         }
         return user;
     }

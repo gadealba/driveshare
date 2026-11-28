@@ -6,6 +6,10 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.term.driveshare.session.CurrentUserModel;
+import com.term.driveshare.session.SessionService;
+
 import org.springframework.web.bind.annotation.RequestBody;
 
 import jakarta.validation.Valid;
@@ -22,10 +26,12 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 public class UserController {
     private UserService service;
     private PasswordRecoveryService passwordService;
+    private SessionService sessionService;
 
-    public UserController(UserService service,PasswordRecoveryService passwordService){
+    public UserController(UserService service,PasswordRecoveryService passwordService,SessionService sessionService){
         this.service = service;
         this.passwordService = passwordService;
+        this.sessionService = sessionService; 
     }
     // Create
     @PostMapping("add")
@@ -60,10 +66,19 @@ public class UserController {
     }
 
     @PatchMapping ("/forgotPassword")
-    public ResponseEntity<?> changePassword(@RequestBody PasswordAnswerRecord par ){
-        UserModel possibleNewPassword = passwordService.passwordRecoveryquestion(par.answer(),par.newPassword());
+    public ResponseEntity<?> changePassword(@Valid @RequestBody PasswordAnswerRecord par ){
+        CurrentUserModel currentUser = sessionService.getCurrentUserModel();
+        if(currentUser == null){ // not logged in so request user to log in first.
+            return new ResponseEntity<>("invalid request, please login first.",HttpStatus.BAD_REQUEST);
+        }
+        UserModel prevUser = service.getById(currentUser.getUserId());
+        if(prevUser.getPassword().equals(par.newPassword())){ // checks if passwords have not changed.
+            return new ResponseEntity<>("password was the same as previous, please try again.",HttpStatus.BAD_REQUEST);
+        }
+
+        UserModel possibleNewPassword = passwordService.passwordRecoveryquestion(par.answer(),par.newPassword()); // changes password
         if(possibleNewPassword == null){
-            return new ResponseEntity<>("questions were not valid, please try again.",HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>("invalid answer, please try again.",HttpStatus.BAD_REQUEST);
         }
         return ResponseEntity.ok(possibleNewPassword);
     }

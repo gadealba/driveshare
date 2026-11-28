@@ -9,6 +9,7 @@ public class FirstQuestionHandler extends QuestionHandler {
         correctAnswer = pr.a1();
     }
     public boolean isCorrect(String answer){
+        System.out.println("\n\nIM INSIDE OF Q1ISCORRECT\n"+answer.equals(correctAnswer)+"-----------");
         if (answer.equals(correctAnswer)){
             return true;
         }

@@ -36,4 +36,7 @@ public class SessionService {
         }
         return new CurrentUserRecord(user.getUserId(), user.getUsername());
     }
+    public CurrentUserModel getCurrentUserModel(){
+        return user;
+    }
 }

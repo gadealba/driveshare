@@ -29,8 +29,12 @@ public class UserService {
         return repo.findAll(); // returns a list of all users in the database
      }
      public UserModel getById(Long id){
+         if(id == null){
+            return null;
+         }
         return repo.findById(id).orElse(null); // should return null if it doesnt exist.
      }
+     
      public Long login(SessionRecord sr){ // returns -1 if user is not found. Searched by email and password to ensure its the same user.
         if(repo.findByEmailAndPassword(sr.email(),sr.password())!= null) {
             return repo.findByEmailAndPassword(sr.email(),sr.password()).getUserId(); // return userId
