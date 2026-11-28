@@ -17,7 +17,6 @@ public class CurrentUserModel {
     public static CurrentUserModel getInstance(){
         if (user == null){;
             user = new CurrentUserModel();
-            return user;
         }
         return user;
     }
