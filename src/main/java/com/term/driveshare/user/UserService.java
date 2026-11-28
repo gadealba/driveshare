@@ -53,6 +53,11 @@ public class UserService {
 
          return repo.save(e);
      }
+     public UserModel changePassword(UserModel currentUser,String newPassword){
+        currentUser.setUserId(currentUser.getUserId());
+        currentUser.setPassword(newPassword);
+        return repo.save(currentUser);
+     }
 
      //Delete
      public boolean delete(Long id){

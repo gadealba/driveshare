@@ -10,6 +10,7 @@ public class CurrentUserModel {
     private static CurrentUserModel user;
     private Long userId;
     private String Username;
+    
 
     private CurrentUserModel(){}
     public static CurrentUserModel getInstance(){

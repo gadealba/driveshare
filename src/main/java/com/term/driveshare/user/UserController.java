@@ -2,6 +2,7 @@ package com.term.driveshare.user;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,9 +21,11 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 @RequestMapping("/api/users")
 public class UserController {
     private UserService service;
+    private PasswordRecoveryService passwordService;
 
-    public UserController(UserService service){
+    public UserController(UserService service,PasswordRecoveryService passwordService){
         this.service = service;
+        this.passwordService = passwordService;
     }
     // Create
     @PostMapping("add")
@@ -55,6 +58,16 @@ public class UserController {
         user.setUserId(id);
         return new ResponseEntity<>(service.update(user),HttpStatus.OK);
     }
+
+    @PatchMapping ("/forgotPassword")
+    public ResponseEntity<?> changePassword(@RequestBody PasswordAnswerRecord par ){
+        UserModel possibleNewPassword = passwordService.passwordRecoveryquestion(par.answer(),par.newPassword());
+        if(possibleNewPassword == null){
+            return new ResponseEntity<>("questions were not valid, please try again.",HttpStatus.BAD_REQUEST);
+        }
+        return ResponseEntity.ok(possibleNewPassword);
+    }
+
     //Delete
     @DeleteMapping("deleteById/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id){
