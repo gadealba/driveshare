@@ -16,7 +16,7 @@ import lombok.Data;
     name = "vehicle"
 )
 public class VehicleModel {
-@Id @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @Id @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long vehicleId;
     @NotBlank(message = "model name cannot be empty.")
     private String model;

@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/api/session/login
+method: POST
+body:
+  type: json
+  content: "{\r\n    \r\n}"
+order: 5000

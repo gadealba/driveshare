@@ -2,6 +2,9 @@ package com.term.driveshare.user;
 
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
+
+import com.term.driveshare.session.SessionRecord;
+
 import java.util.List;
 @Service 
 public class UserService {
@@ -11,6 +14,7 @@ public class UserService {
         this.repo = repo;
      }
 
+     //Create
      public boolean createUser(UserModel user){ 
         try{ 
             repo.save(user); // if repository doesnt work then it will return false.
@@ -20,14 +24,22 @@ public class UserService {
         return true;
      }
 
+     //Read
      public List<UserModel> getAll(){
-        return repo.findAll();
+        return repo.findAll(); // returns a list of all users in the database
      }
      public UserModel getById(Long id){
         return repo.findById(id).orElse(null); // should return null if it doesnt exist.
      }
+     public Long login(SessionRecord sr){ // returns -1 if user is not found. Searched by email and password to ensure its the same user.
+        if(repo.findByEmailAndPassword(sr.email(),sr.password())!= null) {
+            return repo.findByEmailAndPassword(sr.email(),sr.password()).getUserId(); // return userId
+        }
+        return -1L;
+     }
 
-     public UserModel update(UserModel newUser){ // check that this works.
+    //Update
+     public UserModel update(UserModel newUser){
          UserModel e = repo.findById(newUser.getUserId()).orElse(null);
          e.setAnswer1(newUser.getAnswer1());
          e.setAnswer2(newUser.getAnswer2());
@@ -41,6 +53,8 @@ public class UserService {
 
          return repo.save(e);
      }
+
+     //Delete
      public boolean delete(Long id){
         if (!repo.existsById(id)){
             return false;
