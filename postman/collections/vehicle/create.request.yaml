@@ -1,0 +1,34 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/vehicles/create
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"model\":\"Avenger\",\r
+
+    \  \"make\":\"Dodge\",\r
+
+    \  \"year\":\"2008\",\r
+
+    \  \"mileage\":\"150000\",\r
+
+    \  \"isAvailable\":\"true\",\r
+
+    \  \"addressLine1\":\"address St\",\r
+
+    \  \"city\":\"city\",\r
+
+    \  \"state\":\"state\",\r
+
+    \  \"country\":\"United States\",\r
+
+    \  \"zipcode\":\"12345\",\r
+
+    \  \"addressLine2\": \"\",\r
+
+    \  \"price\":\"123.00\"\r
+
+    }"
+order: 3000

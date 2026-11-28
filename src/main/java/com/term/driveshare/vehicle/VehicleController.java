@@ -25,12 +25,12 @@ public class VehicleController {
 
 
     //Create
-    @PostMapping ("/createVehicle")
+    @PostMapping ("/create")
     public ResponseEntity<VehicleModel> createVehicle(@Valid @RequestBody VehicleRecord vr){
         return ResponseEntity.ok(service.create(vr));
     }
     //Read
-    @GetMapping ("/getAllVehicles")
+    @GetMapping ("/getAll")
     public ResponseEntity<List<VehicleModel>> listVehicles(){
         return ResponseEntity.ok(service.getAll());
     }

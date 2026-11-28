@@ -2,9 +2,11 @@ package com.term.driveshare.vehicle;
 
 
 
+import org.springframework.stereotype.Component;
+
 import com.term.driveshare.vehicle.dto.VehicleRecord;
 
-
+@Component 
 public class VehicleDirector {
     private ConcreteVehicleBuilder vb;
     public VehicleDirector(){this.vb = new ConcreteVehicleBuilder();}

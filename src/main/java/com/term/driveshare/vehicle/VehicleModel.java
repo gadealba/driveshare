@@ -7,6 +7,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data @Entity 
@@ -20,18 +22,22 @@ public class VehicleModel {
     private String model;
      @NotBlank(message = "car manufacture cannot be empty.")
     private String make;
-     @NotBlank(message = "year cannot be empty.")
-    private short year;
-     @NotBlank(message = "miles cannot be empty.")
-    private int mileage;
-     @NotBlank(message = "availability cannot be empty.")
-    private boolean isAvailable;
+     @NotNull(message = "year cannot be empty.")
+     @Positive(message = "year cannot be less than or equal to 0.")
+    private Short year;
+     @NotNull(message = "miles cannot be empty.")
+     @Positive (message = "miles cannot be less than or equal to 0")
+    private Integer mileage;
+     @NotNull(message = "availability cannot be null.")
+    private Boolean isAvailable;
      @NotBlank(message = "address details cannot be empty.")
     private String addressLine1,city,state,country;
-    @NotBlank(message ="zipcode cannot be empty." )
-    private short zipcode;
+    @NotNull(message = "zipcode cannot be empty.")
+    @Positive(message ="zipcode cannot be empty." )
+    private Short zipcode;
 
     private String addressLine2;
-    @NotBlank(message = "price cannot be empty.")
-    private float price;
+    @NotNull(message = "price cannot be empty.")
+    @Positive (message = "price cannot be less than or equal to 0.")
+    private Float price;
 }

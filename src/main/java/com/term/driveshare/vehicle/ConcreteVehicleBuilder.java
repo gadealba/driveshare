@@ -1,6 +1,8 @@
 package com.term.driveshare.vehicle;
 
+import org.springframework.stereotype.Component;
 
+@Component 
 public class ConcreteVehicleBuilder implements VehicleBuilder {
     private VehicleModel v;
 
@@ -16,16 +18,16 @@ public class ConcreteVehicleBuilder implements VehicleBuilder {
         v.setMake(make);
     }
     @Override
-    public void buildYear(short year){
+    public void buildYear(Short year){
         v.setYear(year);
     }
     @Override
-    public void buildMilage(int milage){
+    public void buildMilage(Integer milage){
         v.setMileage(milage);
     }
     @Override
-    public void buildIsAvailable(boolean isAvailable){
-        v.setAvailable(isAvailable);
+    public void buildIsAvailable(Boolean isAvailable){
+        v.setIsAvailable(isAvailable);
     }
     @Override
     public void buildAddressLine1(String addressLine1){
@@ -48,11 +50,11 @@ public class ConcreteVehicleBuilder implements VehicleBuilder {
         v.setCountry(country);
     }
     @Override
-    public void buildZipcode(short zipcode){
+    public void buildZipcode(Short zipcode){
         v.setZipcode(zipcode);
     }
     @Override
-    public void buildPrice(float price){
+    public void buildPrice(Float price){
         v.setPrice(price);
     }
     @Override

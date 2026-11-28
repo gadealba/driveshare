@@ -1,0 +1,28 @@
+$kind: http-request
+description: ""
+url: http://localhost:8080/api/users/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"password\":\"password2\",\r
+
+    \    \"email\":\"my@email.com\",\r
+
+    \    \"username\":\"username1\",\r
+
+    \    \"question1\":\"q1\",\r
+
+    \    \"question2\":\"q2\",\r
+
+    \    \"question3\":\"q3\",\r
+
+    \    \"answer1\":\"a1\",\r
+
+    \    \"answer2\":\"a2\",\r
+
+    \    \"answer3\":\"a3\"\r
+
+    }"
+order: 2000

@@ -1,0 +1,9 @@
+$kind: http-request
+name: getbyid
+description: ""
+url: http://localhost:8080/api/users/getById/
+method: GET
+body:
+  type: json
+  content: ""
+order: 1000
