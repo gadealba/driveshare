@@ -54,6 +54,7 @@ public class UserService {
          e.setEmail(newUser.getEmail());
          e.setPassword(newUser.getPassword());
          e.setUsername(newUser.getUsername());
+         e.setBalance(newUser.getBalance());
 
          return repo.save(e);
      }

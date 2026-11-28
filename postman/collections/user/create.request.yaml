@@ -22,7 +22,9 @@ body:
 
     \    \"answer2\":\"a2\",\r
 
-    \    \"answer3\":\"a3\"\r
+    \    \"answer3\":\"a3\",\r
+
+    \    \"balance\":\"0.00\"\r
 
     }"
 order: 2000
