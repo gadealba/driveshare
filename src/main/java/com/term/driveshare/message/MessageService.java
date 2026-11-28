@@ -6,7 +6,10 @@ import com.term.driveshare.session.CurrentUserModel;
 import com.term.driveshare.session.SessionService;
 import com.term.driveshare.user.UserModel;
 import com.term.driveshare.user.UserService;
+
+import java.util.ArrayList;
 import java.util.List;
+
 @Service 
 public class MessageService {
     private MessageRepo repo;
@@ -19,10 +22,17 @@ public class MessageService {
         this.sessionService = sessionService;
     }
     //Create
-    public MessageModel sendMessage(MessageRecord mr){
+    public SentRecord sendMessage(MessageRecord mr){
         user = sessionService.getCurrentUserModel();
         if(user == null){
             return null;
+        }
+        if(user.getUserId() == mr.recipientId()){ // returns as non null but not saved.
+            return new SentRecord();
+        }
+        if(userService.getById(mr.recipientId()) == null){ // does not exist in the database.
+            return new SentRecord();
+
         }
         UserModel sender = userService.getById(user.getUserId());
         UserModel receiver = userService.getById(mr.recipientId());
@@ -30,23 +40,33 @@ public class MessageService {
         message.setReceiver(receiver);
         message.setSender(sender);
         message.setContent(mr.content());
+        repo.save(message);
 
-        return repo.save(message);
+        return setSentRecord(message);
     }
     //Read
-    public List<MessageModel> readConversation(Long otherUserId){
+    public List<SentRecord> readConversation(Long otherUserId){
         user = sessionService.getCurrentUserModel();
-        if(user == null){
+        if(user == null){ // if not logged in returns null to handle exceptions.
             return null;
         }
         Long currentUserId = user.getUserId();
-        
-        return repo.getConversation(currentUserId,otherUserId);
+        List<MessageModel> messages = repo.getConversation(currentUserId,otherUserId);
+        if(messages.isEmpty()){
+            return List.of();
+        }
+        List<SentRecord> sentRecords = new ArrayList<>();
+        for(MessageModel message : messages ){ // converts to sent Records to avoid having cient access to passwords of other users.
+            sentRecords.add(new SentRecord(message.getMessageId(),otherUserId,message.getContent(),message.getSentAt()));
+        }
+        return sentRecords;
     }
     //Update
 
     //Delete
 
-    
+    private SentRecord setSentRecord(MessageModel mm){
+        return new SentRecord(mm.getMessageId(),mm.getSender().getUserId(),mm.getContent(),mm.getSentAt());
+    }
 
 }

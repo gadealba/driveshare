@@ -10,6 +10,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.PositiveOrZero;
 
 
 
@@ -35,5 +36,7 @@ public class UserModel { // add balance
     @NotBlank (message = "questions cannot be empty")
     private String question1,question2,question3;
     @NotBlank (message = "Answer cannot be empty")
-    private String answer1,answer2,answer3; 
+    private String answer1,answer2,answer3;
+    @PositiveOrZero (message = "balance cannot be less than 0." )
+    private Double balance;
 }

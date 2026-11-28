@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://localhost:8080/api/message/send
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"recipientId\":\"1\",\r
+
+    \    \"content\":\"hello!\"\r
+
+    }"
+order: 1000
