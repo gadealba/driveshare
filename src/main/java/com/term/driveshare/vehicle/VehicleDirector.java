@@ -26,6 +26,7 @@ public class VehicleDirector {
         vb.buildZipcode(record.zipcode());
         vb.buildAddressLine2(record.addressLine2());
         vb.buildPrice(record.price());
+        vb.buildOwnerId(record.ownerId());
 
 
         return vb.getVehicle();
@@ -54,6 +55,8 @@ public class VehicleDirector {
             vb.buildAddressLine2(record.addressLine2());
         if(record.price() > 0)
             vb.buildPrice(record.price());
+        if(record.ownerId()!=null && record.ownerId() >= 0L)
+            vb.buildOwnerId(record.ownerId());
 
         return vb.getVehicle();
     }

@@ -57,6 +57,10 @@ public class ConcreteVehicleBuilder implements VehicleBuilder {
     public void buildPrice(Float price){
         v.setPrice(price);
     }
+    @Override 
+    public void buildOwnerId(Long ownerId){
+        v.setOwnerId(ownerId);
+    }
     @Override
     public VehicleModel getVehicle(){
         return v;

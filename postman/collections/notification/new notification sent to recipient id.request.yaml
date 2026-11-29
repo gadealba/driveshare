@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8080/api/notification/request/1
+method: POST
+order: 1000

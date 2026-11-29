@@ -1,6 +1,5 @@
 package com.term.driveshare.vehicle;
 
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -40,4 +39,8 @@ public class VehicleModel {
     @NotNull(message = "price cannot be empty.")
     @Positive (message = "price cannot be less than or equal to 0.")
     private Float price;
+    
+    @NotNull (message = "owner Id cannot be empty")
+    @Positive(message = "owner id cannot be less than 0")
+    private Long ownerId;
 }

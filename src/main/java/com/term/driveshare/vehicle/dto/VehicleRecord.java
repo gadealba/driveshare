@@ -31,5 +31,8 @@ public record VehicleRecord(
      String addressLine2,
      @NotNull(message = "price cannot be empty.")
      @Positive (message = "price cannot be less than or equal to 0.")
-     Float price
+     Float price,
+     @NotNull (message = "owner id cannot be empty.")
+     Long ownerId
+     
 ) {}

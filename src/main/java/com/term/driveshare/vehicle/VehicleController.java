@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 import com.term.driveshare.vehicle.dto.VehicleRecord;
+import com.term.driveshare.vehicle.dto.VehicleSearchRecord;
 
 import jakarta.validation.Valid;
 
@@ -42,6 +44,27 @@ public class VehicleController {
         }
         return ResponseEntity.ok(vm);
     }
+
+
+    @GetMapping("/search")
+    public ResponseEntity<?>search(
+        @RequestParam(required = false)
+        Boolean available,
+        @RequestParam(required = false)
+        String city,
+        @RequestParam(required = false)
+        String state,
+        @RequestParam(required = false)
+        Float maxPrice){
+            List<VehicleModel> vehicles = service.search(new VehicleSearchRecord(available,city,state,maxPrice));
+            if(vehicles == null){
+                return new ResponseEntity<>("Error has occurred please try again.",HttpStatus.BAD_REQUEST);
+            }
+            if(vehicles.isEmpty()){
+                return ResponseEntity.ok("No vehicles found.");
+            }
+        return ResponseEntity.ok(vehicles);
+        }
 
     //Update
     @PutMapping ("/updateById/{id}")

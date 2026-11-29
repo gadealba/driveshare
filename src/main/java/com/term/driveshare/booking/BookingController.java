@@ -30,9 +30,9 @@ public class BookingController {
         }
     }
     @DeleteMapping("/deleteById/{vehicleId}")
-    public ResponseEntity<?> deleteBooking(@PathVariable Long vehicleId){
-        if(service.deleteById(vehicleId)){
-            return new ResponseEntity<>(service.deleteById(vehicleId),HttpStatus.ACCEPTED);
+    public ResponseEntity<?> returnVehicle(@PathVariable Long vehicleId){
+        if(service.returnVehicle(vehicleId)){
+            return new ResponseEntity<>("Booking successfully finished.",HttpStatus.ACCEPTED);
         }
         return new ResponseEntity<>("vehicle was not found or not booked yet",HttpStatus.BAD_REQUEST);
         

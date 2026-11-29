@@ -14,6 +14,7 @@ public interface VehicleBuilder {
       void buildCountry(String country);
       void buildZipcode(Short zipcode);
       void buildPrice(Float price);
+      void buildOwnerId(Long ownerId);
     
     VehicleModel getVehicle();
 }
