@@ -16,6 +16,7 @@ public class PaymentController {
 
     @PostMapping("/pay/{bookingId}")
     public ResponseEntity<PaymentModel>pay(@PathVariable Long bookingId){
+        
         return ResponseEntity.ok(service.pay(bookingId));
     }
 }

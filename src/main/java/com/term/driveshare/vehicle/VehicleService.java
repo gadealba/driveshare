@@ -14,12 +14,13 @@ import java.util.List;
 @Service
 public class VehicleService { // user builder pattern in this layer perhaps maybe the other one referring to the model class.
     private VehicleRepo repo;
-    private VehicleDirector director,updateDirector;
+    private static VehicleDirector director;
+    private VehicleDirector updateDirector;
     private NotificationService notifyService;
 
-    public VehicleService(VehicleRepo repo,VehicleDirector director,VehicleDirector updateDirector,NotificationService notifyService){
+    public VehicleService(VehicleRepo repo,VehicleDirector d,VehicleDirector updateDirector,NotificationService notifyService){
         this.repo = repo;
-        this.director = director;
+        director = d;
         this.updateDirector = updateDirector;
         this.notifyService = notifyService;
     }
@@ -52,7 +53,7 @@ public class VehicleService { // user builder pattern in this layer perhaps mayb
         }
         ExampleMatcher matcher = ExampleMatcher.matching().withIgnoreNullValues();
         return repo.findAll(Example.of(probe,matcher));
-        
+
     }
 
     //Update

@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8080/api/watch/add
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"vehicleId\":\"3\",\r
+
+    \    \"watchAvailability\":\"true\",\r
+
+    \    \"targetPrice\":\"200\"\r
+
+    }"
+order: 1000

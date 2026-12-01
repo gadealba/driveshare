@@ -6,11 +6,11 @@ body:
   type: json
   content: "{\r
 
-    \    \"password\":\"password2\",\r
+    \    \"password\":\"password4\",\r
 
-    \    \"email\":\"my@email.com\",\r
+    \    \"email\":\"my@email1.com\",\r
 
-    \    \"username\":\"username1\",\r
+    \    \"username\":\"username2\",\r
 
     \    \"question1\":\"q1\",\r
 
@@ -24,7 +24,7 @@ body:
 
     \    \"answer3\":\"a3\",\r
 
-    \    \"balance\":\"0.00\"\r
+    \    \"balance\":\"1000.00\"\r
 
     }"
 order: 2000

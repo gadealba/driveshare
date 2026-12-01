@@ -37,7 +37,12 @@ public class UserController {
     @PostMapping("add")
      public ResponseEntity<?> createUser(@Valid @RequestBody UserModel user){ 
         
-        return ResponseEntity.ok(service.createUser(user));
+        boolean canCreate = service.createUser(user);
+        if(canCreate){
+            return ResponseEntity.ok("user was successfully created.");
+        }
+        return new ResponseEntity<>("User is already created.", HttpStatus.BAD_REQUEST);
+        
     }
 
     // Read
@@ -81,6 +86,14 @@ public class UserController {
             return new ResponseEntity<>("invalid answer, please try again.",HttpStatus.BAD_REQUEST);
         }
         return ResponseEntity.ok(possibleNewPassword);
+    }
+    @PatchMapping("/addBalance")
+    public ResponseEntity<?> addBalance(@Valid @RequestBody AddBalanceRecord abr){
+        UserModel user = service.addBalance(abr.amount());
+        if(user == null){
+            return new ResponseEntity<>("Please log in first",HttpStatus.BAD_REQUEST);
+        }
+        return ResponseEntity.ok(user);
     }
 
     //Delete

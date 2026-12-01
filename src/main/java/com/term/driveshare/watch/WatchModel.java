@@ -16,7 +16,7 @@ public class WatchModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long watchId;
 
-    private Long userId;
+    private Long userId; // renter.
 
     private Long vehicleId;
 

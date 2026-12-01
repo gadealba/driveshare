@@ -2,4 +2,7 @@ $kind: http-request
 description: ""
 url: http://localhost:8080/api/users/deleteById/4
 method: DELETE
+body:
+  type: json
+  content: ""
 order: 3000

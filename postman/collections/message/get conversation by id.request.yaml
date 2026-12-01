@@ -1,4 +1,4 @@
 $kind: http-request
-url: ""
+url: http://localhost:8080/api/message/conversation/2
 method: GET
 order: 2000

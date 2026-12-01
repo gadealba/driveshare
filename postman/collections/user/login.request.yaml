@@ -3,5 +3,11 @@ url: http://localhost:8080/api/session/login
 method: POST
 body:
   type: json
-  content: "{\r\n    \r\n}"
+  content: "{\r
+
+    \    \"email\":\"my@email1.com\",\r
+
+    \    \"password\":\"password4\"\r
+
+    }"
 order: 5000

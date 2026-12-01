@@ -3,6 +3,7 @@ package com.term.driveshare.user;
 import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 
+import com.term.driveshare.session.CurrentUserModel;
 import com.term.driveshare.session.SessionRecord;
 
 import java.util.List;
@@ -16,12 +17,13 @@ public class UserService {
 
      //Create
      public boolean createUser(UserModel user){ 
-        try{ 
-            repo.save(user); // if repository doesnt work then it will return false.
-        }catch(DataAccessException dae){
-            return false; 
-        }
-        return true;
+      // user passed in was not found in the databsae, then we can create a user.
+      UserModel createUser = repo.findByEmailAndPassword(user.getEmail(),user.getPassword());
+      if ( createUser == null){
+            repo.save(user);// if repository doesnt work then it will return false.
+            return true;
+         }
+        return false;
      }
 
      //Read
@@ -57,6 +59,18 @@ public class UserService {
          e.setBalance(newUser.getBalance());
 
          return repo.save(e);
+     }
+     public UserModel addBalance(Double amount){
+      //checking if user exists and is the current user as well.
+      Long userId = CurrentUserModel.getInstance().getUserId();
+      if(userId == null){
+         return null;
+      }
+      UserModel user = repo.findById(userId).orElseThrow();
+      // sets the amount to the current and adds amount. 
+       user.setBalance(user.getBalance()+amount);
+       //saves
+       return repo.save(user);
      }
      public UserModel changePassword(UserModel currentUser,String newPassword){
         currentUser.setUserId(currentUser.getUserId());

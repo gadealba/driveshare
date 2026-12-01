@@ -4,6 +4,7 @@ import org.springframework.stereotype.Service;
 
 import com.term.driveshare.booking.BookingModel;
 import com.term.driveshare.booking.BookingRepo;
+import com.term.driveshare.booking.BookingStatus;
 import com.term.driveshare.session.CurrentUserModel;
 import com.term.driveshare.user.UserModel;
 import com.term.driveshare.vehicle.VehicleModel;
@@ -27,10 +28,15 @@ public class PaymentProxy implements PaymentProcessor {
         BookingModel booking = bookingRepo.findById(bookingId).orElseThrow();
         UserModel renter = booking.getUser();
         VehicleModel vehicle = booking.getVehicle();
+        if (booking.getStatus() != BookingStatus.ACCEPTED) {
+            throw new IllegalStateException("The owner has not accepted this booking yet");
+        }
         if(renter.getBalance() < vehicle.getPrice()){
         throw new IllegalStateException("Insufficient balance");
-}
-        
+        }
+        booking.setStatus(BookingStatus.PAID);
+        bookingRepo.save(booking);
         return processor.processPayment(bookingId);
     }
+    
 }

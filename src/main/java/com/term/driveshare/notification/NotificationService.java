@@ -2,6 +2,9 @@ package com.term.driveshare.notification;
 
 import org.springframework.stereotype.Service;
 
+import com.term.driveshare.booking.BookingModel;
+import com.term.driveshare.booking.BookingRepo;
+import com.term.driveshare.booking.BookingStatus;
 import com.term.driveshare.payment.PaymentModel;
 import com.term.driveshare.session.CurrentUserModel;
 import com.term.driveshare.user.UserModel;
@@ -19,12 +22,14 @@ public class NotificationService {
     private UserRepo userRepo;
     private VehicleRepo vehicleRepo;
     private WatchRepo watchRepo;
+    private BookingRepo bookingRepo;
 
-    public NotificationService(NotificationRepo repo,UserRepo userRepo,VehicleRepo vehicleRepo,WatchRepo watchRepo){
+    public NotificationService(NotificationRepo repo,UserRepo userRepo,VehicleRepo vehicleRepo,WatchRepo watchRepo,BookingRepo bookingRepo){
         this.repo = repo;
         this.userRepo = userRepo;
         this.vehicleRepo = vehicleRepo;
         this.watchRepo = watchRepo;
+        this.bookingRepo = bookingRepo;
     }
 
     public NotificationModel requestVehicle(Long vehicleId){
@@ -34,6 +39,12 @@ public class NotificationService {
         }
         UserModel sender = userRepo.findById(senderId).orElse(null);
         VehicleModel vehicle = vehicleRepo.findById(vehicleId).orElse(null);
+
+        if(vehicle == null){
+            System.out.println("\n\n\n\n\nI AM NULL\n\n\n\n\n");
+            return null;
+        }
+        
         UserModel owner = userRepo.findById(vehicle.getOwnerId()).orElse(null);
         NotificationModel notification = new NotificationModel();
         notification.setSender(sender);
@@ -50,6 +61,17 @@ public class NotificationService {
         if(notification == null){ // if null then returns to avoid all of the follow code.
             return null;
         }
+        //gets booking via the notify repository and using that notify to find the vehicle which allows the booking to be found by the vehicleId.
+        VehicleModel vehicle = notification.getVehicle();
+        if(vehicle == null){
+            throw new IllegalStateException("could not find Vehicle.");
+        }
+
+        BookingModel booking = bookingRepo.findByVehicleVehicleId(vehicle.getVehicleId()).orElse(null);
+        if(booking == null){
+            throw new IllegalStateException("could not find booking accociated with the notification.");
+        }
+        booking.setStatus(BookingStatus.ACCEPTED);
         notification.setStatus(NotificationStatus.ACCEPTED);
         repo.save(notification);
         NotificationModel confirmed = new NotificationModel();
@@ -61,8 +83,60 @@ public class NotificationService {
         repo.save(confirmed);
         return notification;
     }
+    public NotificationModel rejectRequest(Long notificationId){
+        NotificationModel notification = repo.findById(notificationId).orElse(null); // search for notification to modify.
+        if(notification == null){ // if null then returns to avoid all of the follow code.
+            return null;
+        }
+        //trying to find the vehicle to update the booking.
+        VehicleModel vehicle = repo.findById(notificationId).orElse(null).getVehicle();
+        if(vehicle == null){
+            throw new IllegalStateException("cannot find the vehicle");
+        }
+        //since its rejected, the car is now available again.
+        vehicle.setIsAvailable(Boolean.TRUE);
+        vehicleRepo.save(vehicle);
+
+        //looks for vehicle in booking repo and retrieves the bookingModel.
+        BookingModel bookingToDelete = bookingRepo.findByVehicleVehicleId(vehicle.getVehicleId()).orElse(null);
+        if(bookingToDelete == null){
+            throw new IllegalStateException("cannot find proper booking for vehicle found. ");
+        }
+        //successfully found so now its going to be delete in the database. 
+        bookingRepo.delete(bookingToDelete);
+        
+        notification.setStatus(NotificationStatus.REJECTED);
+        repo.save(notification);
+
+        NotificationModel rejected = new NotificationModel();
+        rejected.setSender(notification.getReceiver());
+        rejected.setReceiver(notification.getSender());
+        rejected.setVehicle(notification.getVehicle());
+        rejected.setContent("Your booking request was reject.");
+        rejected.setStatus(NotificationStatus.REJECTED);
+        repo.save(rejected);
+
+        return notification;
+
+    }
+
     public List<NotificationModel> getNotifications(Long CurrentUserId){
         return repo.findByReceiverUserId(CurrentUserId);
+    }
+
+    public String deleteNotification(Long userId,Long notificationId){
+        UserModel user = userRepo.findById(userId).orElse(null);
+        if(user == null){
+            return "User not found";
+        }
+        NotificationModel notify = repo.findById(notificationId).orElse(null);
+        if(notify == null){
+            return "no such notification found in database.";
+        }
+
+        repo.delete(notify);
+        return "successfully deleted notificationId:" + notificationId;
+
     }
 
     public void checkPricetarget(VehicleModel vehicle){
@@ -100,6 +174,26 @@ public class NotificationService {
         notify.setReceiver(userRepo.findById(payment.getPayerId()).orElseThrow());
         notify.setContent("Payment of $"+ payment.getAmount()+ " completed.");
         repo.save(notify);
+    }
+
+    public void vehicleBooked(UserModel renter,Long vehicleId){
+        NotificationModel notify = new NotificationModel();
+
+        //finds owner of vehicle getting rented.
+        Long ownerId = vehicleRepo.findById(vehicleId).orElseThrow().getOwnerId();
+        UserModel owner = userRepo.findById(ownerId).orElseThrow();
+        notify.setReceiver(owner);
+        //sents renter of the vehicle in the notification.
+        notify.setSender(renter);
+        //sets vehicle in question that regards the vehiclebooking.
+        VehicleModel vehicle = vehicleRepo.findById(vehicleId).orElseThrow();
+        notify.setVehicle(vehicle);
+        notify.setContent(renter.getUsername() + "has requested to book your "+ vehicle.getYear() + " "+ vehicle.getMake() +  " "+ vehicle.getModel()+".");
+        //new notification so it is now pending.
+
+        notify.setStatus(NotificationStatus.PENDING);
+        repo.save(notify);
+
     }
 
 }

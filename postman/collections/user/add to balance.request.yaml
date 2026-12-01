@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8080/api/users/addBalance
+method: PATCH
+body:
+  type: json
+  content: "{\r\n    \"amount\":\"1200.00\"\r\n}"
+order: 9000

@@ -12,7 +12,7 @@ public interface VehicleBuilder {
       void buildCity(String city);
       void buildState(String state);
       void buildCountry(String country);
-      void buildZipcode(Short zipcode);
+      void buildZipcode(Integer zipcode);
       void buildPrice(Float price);
       void buildOwnerId(Long ownerId);
     

@@ -14,7 +14,7 @@ body:
 
     \  \"mileage\":\"170000\",\r
 
-    \  \"isAvailable\":\"true\",\r
+    \  \"isAvailable\":\"false\",\r
 
     \  \"addressLine1\":\"address St\",\r
 
@@ -28,7 +28,9 @@ body:
 
     \  \"addressLine2\": \"\",\r
 
-    \  \"price\":\"123.00\"\r
+    \  \"price\":\"125.00\",\r
+
+    \  \"ownerId\":\"1\"\r
 
     }"
 order: 5000

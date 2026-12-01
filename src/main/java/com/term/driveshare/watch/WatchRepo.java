@@ -15,5 +15,6 @@ public interface WatchRepo extends JpaRepository<WatchModel,Long>{
     boolean existsByUserIdAndVehicleId(
             Long userId,
             Long vehicleId);
+    List<WatchModel> findAllByUserId(Long userId);
 }
 

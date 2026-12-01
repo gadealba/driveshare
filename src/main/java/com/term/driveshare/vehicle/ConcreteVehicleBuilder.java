@@ -50,7 +50,7 @@ public class ConcreteVehicleBuilder implements VehicleBuilder {
         v.setCountry(country);
     }
     @Override
-    public void buildZipcode(Short zipcode){
+    public void buildZipcode(Integer zipcode){
         v.setZipcode(zipcode);
     }
     @Override

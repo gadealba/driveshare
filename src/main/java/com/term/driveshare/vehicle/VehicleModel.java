@@ -33,7 +33,7 @@ public class VehicleModel {
     private String addressLine1,city,state,country;
     @NotNull(message = "zipcode cannot be empty.")
     @Positive(message ="zipcode cannot be empty." )
-    private Short zipcode;
+    private Integer zipcode;
 
     private String addressLine2;
     @NotNull(message = "price cannot be empty.")

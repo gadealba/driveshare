@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:8080/api/watch/getAll
+method: GET
+order: 2000

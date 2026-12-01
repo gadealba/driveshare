@@ -6,6 +6,8 @@ import com.term.driveshare.user.UserModel;
 import com.term.driveshare.vehicle.VehicleModel;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -34,6 +36,11 @@ public class BookingModel {
     @JoinColumn(name = "vehicle_id", unique = true)
     private VehicleModel vehicle;
 
+    @Enumerated(EnumType.STRING)
+    private  BookingStatus status = BookingStatus.PENDING;
+    
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
     private LocalDateTime bookedAt;
 
     @PrePersist 

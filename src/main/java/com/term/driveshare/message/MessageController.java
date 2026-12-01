@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.term.driveshare.session.SessionService;
 import com.term.driveshare.user.UserService;
-
+import java.util.List;
 import jakarta.validation.Valid;
 
 @RestController 
@@ -48,13 +48,14 @@ public class MessageController {
 
     @GetMapping("/conversation/{otherId}")
     public ResponseEntity<?> readConversation(@PathVariable Long otherId){
-        if(service.readConversation(otherId) == null){
+        List<SentRecord> list = service.readConversation(otherId);
+        if(list == null){
             return new ResponseEntity<>("please log in first to read messages.",HttpStatus.BAD_REQUEST);
         }
-        if(service.readConversation(otherId).isEmpty()){
+        if(list.isEmpty()){
             return new ResponseEntity<>("no messages found.",HttpStatus.BAD_REQUEST);
         }
-        return ResponseEntity.ok(service.readConversation(otherId));
+        return ResponseEntity.ok(list);
     }
 
     //Update

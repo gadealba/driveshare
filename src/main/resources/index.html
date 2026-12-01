@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DriveShare</title>
+  <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+  <header><h1>DriveShare</h1><p class="balance"></p></header>
+
+  <nav id="tabs">
+    <button data-tab="login">Account</button>
+    <button data-tab="vehicles">Vehicles</button>
+    <button data-tab="myVehicles">My vehicles</button>
+    <button data-tab="bookings">My bookings</button>
+    <button data-tab="notifications">Notifications</button>
+    <button data-tab="messages">Messages</button>
+    <button data-tab="watching">Watch list</button>
+  </nav>
+
+  <p id="status" role="status"></p>
+
+  <main>
+    <section id="login">
+      <form id="loginForm">
+        <h2>Sign in</h2>
+        <label>Email <input id="email" type="email" required></label>
+        <label>Password <input id="password" type="password" required></label>
+        <button>Sign in</button>
+        <p>New here? <button type="button" id="goSignUp" class="plain">Sign up</button></p>
+      </form>
+      <div id="loggedIn" hidden>
+        <h2 id="who"></h2>
+        <p class="balance"></p>
+        <button id="logout">Sign out</button>
+
+        <form id="fundsForm" class="row">
+          <h3 style="width:100%">Add funds</h3>
+          <input id="fundsAmount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+          <button>Add funds</button>
+        </form>
+
+        <div id="recovery">
+          <form id="forgotForm">
+            <h3>Password recovery</h3>
+            <p>Answer any one of your security questions to set a new password.</p>
+            <ul id="questions"></ul>
+            <label>Your answer <input id="fAnswer" required></label>
+            <label>New password <input id="fNew" type="password" required></label>
+            <button>Change password</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="vehicles" hidden>
+      <form id="searchForm" class="row">
+        <input id="city" placeholder="City">
+        <input id="state" placeholder="State">
+        <label class="inline"><input id="onlyAvailable" type="checkbox"> Only available</label>
+        <button>Search</button>
+      </form>
+      <div id="list" class="grid"></div>
+    </section>
+
+    <section id="myVehicles" hidden>
+      <h2>My vehicles</h2>
+      <form id="vehicleForm">
+        <h3 id="vfTitle">Add a vehicle</h3>
+        <div class="fields">
+          <label>Make <input id="vMake" required></label>
+          <label>Model <input id="vModel" required></label>
+          <label>Year <input id="vYear" type="number" required></label>
+          <label>Mileage <input id="vMileage" type="number" min="1" required></label>
+          <label>Price <input id="vPrice" type="number" step="0.01" min="0.01" required></label>
+          <label>Address <input id="vAddr1" required></label>
+          <label>Address line 2 <input id="vAddr2"></label>
+          <label>City <input id="vCity" required></label>
+          <label>State <input id="vState" required></label>
+          <label>Country <input id="vCountry" required></label>
+          <label>Zip code <input id="vZip" type="number" required></label>
+        </div>
+        <label class="inline"><input id="vAvail" type="checkbox" checked> Available to book</label>
+        <div class="row">
+          <button id="vSave">Add vehicle</button>
+          <button type="button" id="vCancel" class="plain" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div id="myList" class="grid"></div>
+    </section>
+
+    <section id="bookings" hidden>
+      <h2>My bookings</h2>
+      <div id="bookingList"></div>
+    </section>
+
+    <section id="notifications" hidden>
+      <h2>Notifications</h2>
+      <ul id="notificationList"></ul>
+    </section>
+
+    <section id="messages" hidden>
+      <h2>Messages</h2>
+      <form id="msgForm">
+        <div class="row">
+          <input id="senderLabel" readonly aria-label="Sender (you)" placeholder="From: sign in first">
+          <input id="otherId" type="number" placeholder="To: user ID" required>
+          <button type="button" id="loadMsgs">Load conversation</button>
+        </div>
+        <ul id="msgList"></ul>
+        <div class="row">
+          <input id="msgText" placeholder="Write a message" required>
+          <button>Send</button>
+        </div>
+      </form>
+    </section>
+  <section id="watching" hidden>
+      <h2>Watch list</h2>
+      <div id="watchList" class="grid"></div>
+    </section>
+
+    <section id="register" hidden>
+      <form id="registerForm">
+        <h2>Create an account</h2>
+        <div class="fields">
+          <label>Username <input id="rName" required></label>
+          <label>Email <input id="rEmail" type="email" required></label>
+          <label>Password <input id="rPass" type="password" required></label>
+          <label>Starting balance <input id="rBalance" type="number" min="0" step="0.01" value="0"></label>
+          <label>Security question 1 <input id="rQ1" placeholder="e.g. Name of your first pet?" required></label>
+          <label>Answer 1 <input id="rA1" required></label>
+          <label>Security question 2 <input id="rQ2" required></label>
+          <label>Answer 2 <input id="rA2" required></label>
+          <label>Security question 3 <input id="rQ3" required></label>
+          <label>Answer 3 <input id="rA3" required></label>
+        </div>
+        <div class="row">
+          <button>Sign up</button>
+          <button type="button" id="goSignIn" class="plain">I already have an account</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="bookDialog">
+    <form id="bookForm">
+      <h2 id="bookTitle"></h2>
+      <label>Pick-up <input id="bStart" type="datetime-local" required></label>
+      <label>Return <input id="bEnd" type="datetime-local" required></label>
+      <p id="bError" class="error-text"></p>
+      <div class="row"><button>Send booking request</button> <button type="button" id="bCancel" class="plain">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="watchDialog">
+    <form id="watchForm">
+      <h2 id="watchTitle"></h2>
+      <label class="inline"><input id="wAvail" type="checkbox" checked> Tell me when it becomes available</label>
+      <label>Tell me if the price drops to <input id="wPrice" type="number" step="0.01" min="0" placeholder="optional"></label>
+      <div class="row"><button>Start watching</button> <button type="button" id="wCancel" class="plain">Cancel</button></div>
+    </form>
+  </dialog>
+
+  <!-- Order matters: helpers, then the parts, then the mediator that connects them -->
+  <script src="js/api.js?v=5"></script>
+  <script src="js/components.js?v=5"></script>
+  <script src="js/mediator.js?v=5"></script>
+</body>
+</html>

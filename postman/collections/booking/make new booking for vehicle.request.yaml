@@ -1,4 +1,7 @@
 $kind: http-request
-url: ""
-method: GET
+url: http://localhost:8080/api/booking/book/1
+method: POST
+body:
+  type: json
+  content: ""
 order: 1000

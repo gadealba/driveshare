@@ -27,7 +27,7 @@ public record VehicleRecord(
      String country,
      @NotNull(message = "zipcode cannot be empty.")
      @Positive(message ="zipcode cannot be empty." )
-     Short zipcode,
+     Integer zipcode,
      String addressLine2,
      @NotNull(message = "price cannot be empty.")
      @Positive (message = "price cannot be less than or equal to 0.")

@@ -28,14 +28,18 @@ public class MessageService {
             return null;
         }
         if(user.getUserId() == mr.recipientId()){ // returns as non null but not saved.
-            return new SentRecord();
+            throw new IllegalStateException("Cannot send message to self.");
         }
-        if(userService.getById(mr.recipientId()) == null){ // does not exist in the database.
-            return new SentRecord();
+        if(user.getUserId() != mr.senderId()){
+            throw new IllegalStateException("user is not logged in");
+        }
+        UserModel receiver = userService.getById(mr.recipientId());
+        if(receiver == null){ // does not exist in the database.
+            throw new IllegalStateException("Cannot send message to non-existent users.");
 
         }
         UserModel sender = userService.getById(user.getUserId());
-        UserModel receiver = userService.getById(mr.recipientId());
+
         MessageModel message = new MessageModel();
         message.setReceiver(receiver);
         message.setSender(sender);
@@ -57,7 +61,7 @@ public class MessageService {
         }
         List<SentRecord> sentRecords = new ArrayList<>();
         for(MessageModel message : messages ){ // converts to sent Records to avoid having cient access to passwords of other users.
-            sentRecords.add(new SentRecord(message.getMessageId(),otherUserId,message.getContent(),message.getSentAt()));
+            sentRecords.add(new SentRecord(message.getMessageId(),message.getSender().getUserId(),message.getReceiver().getUserId(),message.getContent(),message.getSentAt()));
         }
         return sentRecords;
     }
@@ -66,7 +70,7 @@ public class MessageService {
     //Delete
 
     private SentRecord setSentRecord(MessageModel mm){
-        return new SentRecord(mm.getMessageId(),mm.getSender().getUserId(),mm.getContent(),mm.getSentAt());
+        return new SentRecord(mm.getMessageId(),mm.getSender().getUserId(),mm.getReceiver().getUserId(),mm.getContent(),mm.getSentAt());
     }
 
 }
